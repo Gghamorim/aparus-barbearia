@@ -1,0 +1,58 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel | Aparu's</title>
+  <link rel="icon" type="image/png" href="/static/images/aparus-logo.png">
+  <link rel="stylesheet" href="/painel/assets/panel.css">
+  <script src="/painel/assets/panel.js" defer></script>
+</head>
+<body class="panel">
+  <aside class="sidebar">
+    <p class="brand">
+      <img class="brand-logo" src="/static/images/aparus-logo.png" alt="" hidden>
+      Aparu's
+    </p>
+    <nav id="menu" aria-label="Menu principal" hidden>
+      <button data-view="dashboard">Visão geral</button>
+      <button data-view="agenda">Agenda</button>
+      <button data-view="barbers" data-admin hidden>Barbeiros</button>
+      <button data-view="services" data-admin hidden>Serviços</button>
+      <button data-view="hours" data-admin hidden>Expediente</button>
+      <button data-view="contact" data-admin hidden>Contato</button>
+      <button data-view="reports" data-admin hidden>Relatórios</button>
+    </nav>
+    <div class="account" id="account" hidden>
+      <strong id="person"></strong><small id="role"></small>
+      <button id="logout">Sair</button>
+    </div>
+  </aside>
+  <main class="workspace">
+    <header>
+      <div>
+        <p class="header-brand">
+          <img class="brand-logo" src="/static/images/aparus-logo.png" alt="" hidden>
+          Aparu's
+        </p>
+        <h1 id="title">Painel</h1>
+      </div>
+      <div id="actions"></div>
+    </header>
+    <p id="notice" role="status" hidden></p>
+    <div id="content" aria-live="polite"></div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <h2 id="editor-title"></h2>
+      <div id="fields"></div>
+      <p id="editor-error" role="alert" hidden></p>
+      <div class="buttons">
+        <button type="button" id="close-editor">Cancelar</button>
+        <button type="submit" class="primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

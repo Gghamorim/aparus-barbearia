@@ -1,0 +1,32 @@
+
+CREATE TABLE IF NOT EXISTS accounts (
+ id TEXT PRIMARY KEY, name TEXT NOT NULL, login TEXT UNIQUE NOT NULL,
+ password TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('ADMINISTRADOR','BARBEIRO')),
+ active INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ token TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ csrf TEXT NOT NULL, expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS login_limits (
+ scope TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS services (
+ id TEXT PRIMARY KEY, name TEXT NOT NULL, duration_minutes INTEGER NOT NULL,
+ price_cents INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS hours (
+ weekday INTEGER PRIMARY KEY, opens TEXT NOT NULL, closes TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS customers (
+ id TEXT PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS appointments (
+ id TEXT PRIMARY KEY, customer_id TEXT NOT NULL REFERENCES customers(id),
+ service_id TEXT NOT NULL REFERENCES services(id), barber_id TEXT NOT NULL REFERENCES accounts(id),
+ service_name TEXT NOT NULL, price_cents INTEGER NOT NULL,
+ starts INTEGER NOT NULL, ends INTEGER NOT NULL,
+ status TEXT NOT NULL DEFAULT 'AGENDADO' CHECK(status IN ('AGENDADO','CONCLUIDO','CANCELADO','FALTOU'))
+);
+CREATE INDEX IF NOT EXISTS appointments_barber_start ON appointments (barber_id, starts);
+CREATE INDEX IF NOT EXISTS appointments_start ON appointments (starts);

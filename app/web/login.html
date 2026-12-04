@@ -1,0 +1,27 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Aparu's</title>
+  <link rel="icon" type="image/png" href="/static/images/aparus-logo.png">
+  <link rel="stylesheet" href="/painel/assets/panel.css">
+  <script src="/painel/assets/panel.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <p class="brand login-brand">
+      <img class="brand-logo" src="/static/images/aparus-logo.png" alt="" hidden>
+      Aparu's
+    </p>
+    <h1>Entrar no painel</h1>
+    <form id="login-form" method="post" autocomplete="on">
+      <label>Login<input name="login" autocomplete="username" required maxlength="120"></label>
+      <label>Senha<input type="password" name="password" autocomplete="current-password" required maxlength="128"></label>
+      <p id="login-error" role="alert" hidden></p>
+      <button class="primary" type="submit">Entrar</button>
+    </form>
+  </main>
+</body>
+</html>

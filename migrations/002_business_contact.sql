@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS business_contact (
+ id INTEGER PRIMARY KEY CHECK (id = 1),
+ phone TEXT NOT NULL
+);
